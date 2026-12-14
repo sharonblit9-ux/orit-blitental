@@ -131,7 +131,7 @@ h1 { max-width: 11.5em; font: 800 clamp(2.6rem, 5.9vw, 5.5rem)/1.04 var(--sans);
 .hero .wa-link:hover { color: var(--thread-soft); }
 
 /* Four words carried on the thread */
-.words { padding-block: clamp(30px, 4vw, 52px) 0; overflow-x: clip; }
+.words { padding-block: clamp(30px, 4vw, 52px) clamp(26px, 3.4vw, 46px); overflow-x: clip; }
 .hero-words { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
 .hero-words::before { content: ""; position: absolute; top: 0; inset-inline: calc(-50vw + 50%); height: 1.5px; background: var(--thread); }
 .hero-words li { position: relative; padding: 22px 0 0; font: 500 clamp(1.25rem, 2.1vw, 1.75rem)/1 var(--display); font-stretch: 78%; }
