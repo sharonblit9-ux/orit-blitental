@@ -17,84 +17,60 @@
   var WHATSAPP_NUMBER = '972545255932';
 
   var doc = document;
-  doc.documentElement.classList.add('js');
 
-  /* ---------- Header: scrolled state + menu ---------- */
-  var header = doc.querySelector('.top');
-  var nav = doc.getElementById('nav');
+  /* ---------- Contents menu (narrow screens) ---------- */
+  var railBody = doc.getElementById('rail-body');
   var menuBtn = doc.querySelector('.menu-btn');
 
-  function onScroll() {
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
-  }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
   function setNav(open) {
-    nav.classList.toggle('is-open', open);
     doc.body.classList.toggle('nav-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.textContent = open ? 'סגירה' : 'תפריט';
+    menuBtn.textContent = open ? 'סגירה' : 'תוכן';
   }
   menuBtn.addEventListener('click', function () {
-    setNav(!nav.classList.contains('is-open'));
+    setNav(!doc.body.classList.contains('nav-open'));
   });
-  nav.addEventListener('click', function (e) {
+  railBody.addEventListener('click', function (e) {
     if (e.target.closest('a')) setNav(false);
   });
   doc.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+    if (e.key === 'Escape' && doc.body.classList.contains('nav-open')) {
       setNav(false);
       menuBtn.focus();
     }
   });
 
-  /* ---------- Active nav link ---------- */
-  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('.nav-main a'));
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(function (a) {
-          a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id);
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    navLinks.forEach(function (a) {
-      var target = doc.querySelector(a.getAttribute('href'));
-      if (target) spy.observe(target);
-    });
-    // Sections without a nav entry clear the highlight.
-    ['.hero', '#more', '#contact'].forEach(function (sel) {
-      var el = doc.querySelector(sel);
-      if (el) spy.observe(el);
+  /* ---------- Contents: mark the chapter being read ---------- */
+  var tocLinks = Array.prototype.slice.call(doc.querySelectorAll('.toc a'));
+  function markChapter(id) {
+    tocLinks.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
     });
   }
-
-  /* ---------- Phone contact dock: shown between the hero and the contact section ---------- */
-  var dock = doc.getElementById('dock');
-  var heroEl = doc.querySelector('.hero-grid');
-  var contactEl = doc.getElementById('contact');
-  if (dock && 'IntersectionObserver' in window) {
-    var seen = { hero: true, contact: false };
-    var dockIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        seen[entry.target === heroEl ? 'hero' : 'contact'] = entry.isIntersecting;
-      });
-      dock.classList.toggle('is-on', !seen.hero && !seen.contact);
+  var chapters = Array.prototype.slice.call(doc.querySelectorAll('[data-spy]'));
+  var currentChapter = null;
+  function findChapter() {
+    var line = window.innerHeight * 0.4;
+    var id = '';
+    chapters.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) id = c.id;
     });
-    dockIo.observe(heroEl);
-    dockIo.observe(contactEl);
+    if (id !== currentChapter) {
+      currentChapter = id;
+      markChapter(id);
+    }
   }
 
-  /* ---------- Program buttons pre-select the area of interest ---------- */
+  /* ---------- Programme buttons pre-select the subject in the form ---------- */
   var interest = doc.getElementById('f-interest');
   doc.querySelectorAll('[data-interest]').forEach(function (link) {
     link.addEventListener('click', function () {
-      var wanted = link.getAttribute('data-interest');
-      Array.prototype.forEach.call(interest.options, function (opt) {
-        if (opt.value === wanted) interest.value = wanted;
-      });
+      interest.value = link.getAttribute('data-interest');
+      if (interest.selectedIndex < 0) interest.selectedIndex = 0;
       showForm();
     });
   });
@@ -114,6 +90,42 @@
   /* ---------- Footer year ---------- */
   var year = doc.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ---------- WhatsApp quick contact ----------
+     Stays in its corner on every part of the page. It steps aside only
+     when it would sit on top of the contact form (narrow screens, where
+     the form fills the width), or while the visitor is typing on a touch
+     screen. On wide screens the contact chapter leaves the corner free. */
+  var quick = doc.getElementById('wa');
+  var formCard = doc.querySelector('.form-card');
+  var typing = false;
+  var ticking = false;
+
+  function placeQuickContact() {
+    var away = typing;
+    if (!away) {
+      var f = formCard.getBoundingClientRect();
+      var left = quick.offsetLeft, top = quick.offsetTop;
+      var right = left + quick.offsetWidth, bottom = top + quick.offsetHeight;
+      var gap = 10;
+      away = !(f.right < left - gap || f.left > right + gap || f.bottom < top - gap || f.top > bottom + gap);
+    }
+    quick.classList.toggle('is-away', away);
+  }
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; placeQuickContact(); findChapter(); });
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  var touch = window.matchMedia ? window.matchMedia('(hover: none)') : { matches: false };
+  formCard.addEventListener('focusin', function (e) {
+    if (touch.matches && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { typing = true; placeQuickContact(); }
+  });
+  formCard.addEventListener('focusout', function () { typing = false; schedule(); });
+  placeQuickContact();
+  findChapter();
 
   /* ---------- Contact form ---------- */
   var form = doc.getElementById('contact-form');
@@ -227,7 +239,7 @@
       name: fields.name.value.trim(),
       phone: fields.phone.value.trim(),
       email: fields.email.value.trim(),
-      interest: interest.value,
+      interest: interest.options[interest.selectedIndex].text,
       prefer: preferred(),
       message: fields.message.value.trim()
     };
