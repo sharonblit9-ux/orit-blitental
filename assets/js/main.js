@@ -3,25 +3,26 @@
   'use strict';
 
   /* ------------------------------------------------------------------
-     Contact form delivery.
-     Submissions are posted to a managed form service that forwards them
-     by email to Orit. Two services are supported:
-       1. Web3Forms: used when WEB3FORMS_KEY holds an access key.
-       2. FormSubmit: used otherwise (recipient is in the URL below).
-     The access key is a public identifier by design, not a secret.
+     Contact form delivery: Web3Forms (https://web3forms.com).
+     Each submission is emailed to the address that owns the access key
+     and kept for 30 days in that account's dashboard.
+     The access key is a public identifier by design, not a secret:
+     it only allows sending a message to its owner.
+     Until a key is set here, the form hands the visitor over to WhatsApp
+     with the details they typed, so no inquiry is lost.
      ------------------------------------------------------------------ */
   var WEB3FORMS_KEY = '';
-  var FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/oritblit@gmail.com';
+  var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
   var SEND_TIMEOUT_MS = 20000;
   var WHATSAPP_NUMBER = '972545255932';
 
   var doc = document;
   doc.documentElement.classList.add('js');
 
-  /* ---------- Header: scrolled state + mobile menu ---------- */
-  var header = doc.querySelector('.site-header');
-  var nav = doc.getElementById('site-nav');
-  var toggle = doc.querySelector('.nav-toggle');
+  /* ---------- Header: scrolled state + menu ---------- */
+  var header = doc.querySelector('.top');
+  var nav = doc.getElementById('nav');
+  var menuBtn = doc.querySelector('.menu-btn');
 
   function onScroll() {
     header.classList.toggle('is-scrolled', window.scrollY > 8);
@@ -29,23 +30,27 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  function closeNav() {
-    nav.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
+  function setNav(open) {
+    nav.classList.toggle('is-open', open);
+    doc.body.classList.toggle('nav-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? 'סגירה' : 'תפריט';
   }
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(open));
+  menuBtn.addEventListener('click', function () {
+    setNav(!nav.classList.contains('is-open'));
   });
   nav.addEventListener('click', function (e) {
-    if (e.target.closest('a')) closeNav();
+    if (e.target.closest('a')) setNav(false);
   });
   doc.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeNav();
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      setNav(false);
+      menuBtn.focus();
+    }
   });
 
   /* ---------- Active nav link ---------- */
-  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.btn)'));
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('.nav-main a'));
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -59,22 +64,27 @@
       var target = doc.querySelector(a.getAttribute('href'));
       if (target) spy.observe(target);
     });
+    // Sections without a nav entry clear the highlight.
+    ['.hero', '#more', '#contact'].forEach(function (sel) {
+      var el = doc.querySelector(sel);
+      if (el) spy.observe(el);
+    });
   }
 
-  /* ---------- Reveal on scroll ---------- */
-  var reveals = doc.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
+  /* ---------- Phone contact dock: shown between the hero and the contact section ---------- */
+  var dock = doc.getElementById('dock');
+  var heroEl = doc.querySelector('.hero-grid');
+  var contactEl = doc.getElementById('contact');
+  if (dock && 'IntersectionObserver' in window) {
+    var seen = { hero: true, contact: false };
+    var dockIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
+        seen[entry.target === heroEl ? 'hero' : 'contact'] = entry.isIntersecting;
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-in'); });
+      dock.classList.toggle('is-on', !seen.hero && !seen.contact);
+    });
+    dockIo.observe(heroEl);
+    dockIo.observe(contactEl);
   }
 
   /* ---------- Program buttons pre-select the area of interest ---------- */
@@ -88,27 +98,6 @@
       showForm();
     });
   });
-
-  /* ---------- Testimonials: arrows appear only when there is overflow ---------- */
-  var quotes = doc.getElementById('quotes');
-  var quotesNav = doc.querySelector('.quotes-nav');
-  if (quotes && quotesNav) {
-    var updateQuotesNav = function () {
-      quotesNav.hidden = quotes.scrollWidth <= quotes.clientWidth + 8;
-    };
-    updateQuotesNav();
-    window.addEventListener('resize', updateQuotesNav);
-    window.addEventListener('load', updateQuotesNav);
-    quotesNav.addEventListener('click', function (e) {
-      var btn = e.target.closest('.quotes-btn');
-      if (!btn) return;
-      var card = quotes.querySelector('.quote');
-      var step = card ? card.getBoundingClientRect().width + 24 : 320;
-      // RTL: "next" moves towards the left (negative scroll)
-      var dir = btn.getAttribute('data-dir') === 'next' ? -1 : 1;
-      quotes.scrollBy({ left: dir * step, behavior: 'smooth' });
-    });
-  }
 
   /* ---------- Privacy dialog ---------- */
   var privacy = doc.getElementById('privacy');
@@ -204,7 +193,7 @@
     statusEl.className = 'form-status';
   }
 
-  function showFailure(data) {
+  function showFailure(data, intro) {
     var lines = [
       'היי אורית, פנייה מהאתר:',
       'שם: ' + data.name,
@@ -216,7 +205,7 @@
 
     statusEl.className = 'form-status is-error';
     statusEl.textContent = '';
-    statusEl.appendChild(doc.createTextNode('לא הצלחנו לשלוח את הפנייה כרגע. אפשר לנסות שוב בעוד רגע, או '));
+    statusEl.appendChild(doc.createTextNode(intro || 'הפנייה לא נשלחה. אפשר לנסות שוב בעוד רגע, או '));
     var a = doc.createElement('a');
     a.href = wa;
     a.target = '_blank';
@@ -249,30 +238,23 @@
       return;
     }
 
-    var subject = 'פנייה חדשה מהאתר: ' + data.interest + ' · ' + data.name;
-    var fieldsOut = {
+    if (!WEB3FORMS_KEY) {
+      showFailure(data, 'הטופס עדיין לא מחובר לתיבת הדואר של אורית. כדי שהפנייה תגיע אליה כבר עכשיו, אפשר ');
+      return;
+    }
+
+    var payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: 'פנייה חדשה מהאתר: ' + data.interest + ', ' + data.name,
+      from_name: 'האתר של אורית מוקה בליטנטל',
       'שם מלא': data.name,
       'טלפון': data.phone,
       'תחום עניין': data.interest,
       'דרך מועדפת לחזרה': data.prefer,
       'הודעה': data.message || '(לא נכתבה הודעה)'
     };
-    var url, payload = {}, key;
-
-    if (WEB3FORMS_KEY) {
-      url = 'https://api.web3forms.com/submit';
-      payload.access_key = WEB3FORMS_KEY;
-      payload.subject = subject;
-      payload.from_name = 'האתר של אורית מוקה בליטנטל';
-      if (data.email) { payload.email = data.email; payload.replyto = data.email; }
-    } else {
-      url = FORMSUBMIT_ENDPOINT;
-      payload._subject = subject;
-      payload._template = 'table';
-      payload._captcha = 'false';
-      if (data.email) { payload.email = data.email; payload._replyto = data.email; }
-    }
-    for (key in fieldsOut) payload[key] = fieldsOut[key];
+    // Web3Forms uses the "email" field as the reply-to address.
+    if (data.email) payload.email = data.email;
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'שולח…';
@@ -282,7 +264,7 @@
     var controller = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (controller) controller.abort(); }, SEND_TIMEOUT_MS);
 
-    fetch(url, {
+    fetch(WEB3FORMS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload),
