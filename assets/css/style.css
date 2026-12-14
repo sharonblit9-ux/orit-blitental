@@ -43,7 +43,7 @@ a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--thread); outline-offset: 3px; }
-.hero :focus-visible, .action :focus-visible, .contact :focus-visible { outline-color: #fff; }
+.hero :focus-visible, .action :focus-visible { outline-color: #fff; }
 .form-card :focus-visible { outline-color: var(--thread); }
 ::selection { background: var(--thread); color: #fff; }
 
@@ -261,20 +261,20 @@ h1 { max-width: 11.5em; font: 800 clamp(2.6rem, 5.9vw, 5.5rem)/1.04 var(--sans);
 .podcast-text > p:last-child { margin-top: 10px; max-width: 34em; font-size: 1rem; color: var(--muted); }
 .player iframe { width: 100%; height: 152px; border-radius: 12px; }
 
-/* ---------- Contact: thread blue ---------- */
-.contact { position: relative; isolation: isolate; overflow: hidden; background: var(--thread); color: #fff; padding-block: clamp(64px, 8vw, 120px) clamp(64px, 8vw, 116px); }
+/* ---------- Contact: light grey-blue ---------- */
+.contact { position: relative; isolation: isolate; overflow: hidden; background: #d3dde8; color: var(--ink); padding-block: clamp(64px, 8vw, 120px) clamp(64px, 8vw, 116px); }
 .contact-thread { z-index: -1; }
-.contact-thread line { stroke: #fff; stroke-width: 1.25; opacity: .32; }
+.contact-thread line { stroke: var(--thread); stroke-width: 1.25; opacity: .45; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px clamp(32px, 7vw, 112px); align-items: start; }
 .contact h2 { font-size: clamp(4rem, 11.5vw, 10.5rem); line-height: .92; padding-bottom: .06em; font-stretch: 70%; letter-spacing: -.03em; }
-.contact-lead { margin: clamp(22px, 2.6vw, 36px) 0 clamp(26px, 3vw, 40px); max-width: 23em; font-size: 1.1875rem; color: rgba(255, 255, 255, .9); }
-.direct { border-top: 1px solid var(--line-d); max-width: 440px; }
-.direct a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0 17px; border-bottom: 1px solid var(--line-d); text-decoration: none; transition: padding .3s var(--ease); }
-.direct span { font-size: .9375rem; font-weight: 600; letter-spacing: .04em; color: rgba(255, 255, 255, .74); }
+.contact-lead { margin: clamp(22px, 2.6vw, 36px) 0 clamp(26px, 3vw, 40px); max-width: 23em; font-size: 1.1875rem; color: var(--ink); }
+.direct { border-top: 1px solid rgba(36, 26, 33, .28); max-width: 440px; }
+.direct a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0 17px; border-bottom: 1px solid rgba(36, 26, 33, .28); text-decoration: none; transition: padding .3s var(--ease); }
+.direct span { font-size: .9375rem; font-weight: 600; letter-spacing: .04em; color: var(--thread); }
 .direct b { font: 500 clamp(1.3rem, 1.9vw, 1.6rem)/1.2 var(--display); font-stretch: 84%; }
-.direct a:hover { padding-inline: 10px; }
+.direct a:hover { padding-inline: 10px; color: var(--thread); }
 
-.form-card { background: var(--white); color: var(--ink); padding: clamp(24px, 3.4vw, 48px); box-shadow: 0 40px 80px -40px rgba(10, 12, 60, .7); }
+.form-card { background: var(--white); color: var(--ink); padding: clamp(24px, 3.4vw, 48px); box-shadow: 0 40px 80px -44px rgba(20, 23, 54, .5); }
 .form-card h3 { font-size: clamp(1.7rem, 2.4vw, 2.1rem); margin-bottom: 14px; }
 .field-row { margin-top: 18px; border: 0; padding: 0; min-width: 0; }
 .field-row label { display: block; font-size: .9375rem; font-weight: 700; }
