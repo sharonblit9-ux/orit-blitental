@@ -18,19 +18,20 @@
 
   var doc = document;
 
-  /* ---------- Contents menu (narrow screens) ---------- */
-  var railBody = doc.getElementById('rail-body');
+  /* ---------- Menu (narrow screens) ---------- */
+  var siteNav = doc.getElementById('site-nav');
   var menuBtn = doc.querySelector('.menu-btn');
+  var siteHead = doc.querySelector('.site-head');
 
   function setNav(open) {
     doc.body.classList.toggle('nav-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.textContent = open ? 'סגירה' : 'תוכן';
+    menuBtn.textContent = open ? 'סגירה' : 'תפריט';
   }
   menuBtn.addEventListener('click', function () {
     setNav(!doc.body.classList.contains('nav-open'));
   });
-  railBody.addEventListener('click', function (e) {
+  siteNav.addEventListener('click', function (e) {
     if (e.target.closest('a')) setNav(false);
   });
   doc.addEventListener('keydown', function (e) {
@@ -40,8 +41,8 @@
     }
   });
 
-  /* ---------- Contents: mark the chapter being read ---------- */
-  var tocLinks = Array.prototype.slice.call(doc.querySelectorAll('.toc a'));
+  /* ---------- Navigation: mark the part being read ---------- */
+  var tocLinks = Array.prototype.slice.call(doc.querySelectorAll('.nav a:not(.btn)'));
   function markChapter(id) {
     tocLinks.forEach(function (a) {
       var on = a.getAttribute('href') === '#' + id;
@@ -63,6 +64,7 @@
       currentChapter = id;
       markChapter(id);
     }
+    siteHead.classList.toggle('is-scrolled', window.pageYOffset > 8);
   }
 
   /* ---------- Programme buttons pre-select the subject in the form ---------- */
@@ -95,7 +97,7 @@
      Stays in its corner on every part of the page. It steps aside only
      when it would sit on top of the contact form (narrow screens, where
      the form fills the width), or while the visitor is typing on a touch
-     screen. On wide screens the contact chapter leaves the corner free. */
+     screen. On wide screens the form sits on the other side of the page. */
   var quick = doc.getElementById('wa');
   var formCard = doc.querySelector('.form-card');
   var typing = false;
@@ -137,7 +139,6 @@
   var fields = {
     name: doc.getElementById('f-name'),
     phone: doc.getElementById('f-phone'),
-    email: doc.getElementById('f-email'),
     message: doc.getElementById('f-message'),
     consent: doc.getElementById('f-consent'),
     website: doc.getElementById('f-website')
@@ -163,32 +164,18 @@
     return !show;
   }
 
-  function preferred() {
-    var checked = form.querySelector('input[name="prefer"]:checked');
-    return checked ? checked.value : '';
-  }
-
   function validate() {
     var name = fields.name.value.trim();
     var phoneDigits = fields.phone.value.replace(/\D/g, '');
-    var email = fields.email.value.trim();
-    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    var emailRequired = preferred() === 'אימייל';
-    var errEmail = doc.getElementById('err-email');
-    errEmail.textContent = (emailRequired && !email)
-      ? 'כדי שאחזור אליכם באימייל, נא למלא כתובת.'
-      : 'כתובת האימייל אינה תקינה.';
-
     var ok = [
       setError('name', name.length < 2),
       setError('phone', phoneDigits.length < 9 || phoneDigits.length > 15),
-      setError('email', email ? !emailOk : emailRequired),
       setError('consent', !fields.consent.checked)
     ];
     return ok.every(Boolean);
   }
 
-  ['name', 'phone', 'email'].forEach(function (key) {
+  ['name', 'phone'].forEach(function (key) {
     fields[key].addEventListener('input', function () {
       if (fields[key].classList.contains('is-invalid')) setError(key, false);
     });
@@ -238,9 +225,7 @@
     var data = {
       name: fields.name.value.trim(),
       phone: fields.phone.value.trim(),
-      email: fields.email.value.trim(),
       interest: interest.options[interest.selectedIndex].text,
-      prefer: preferred(),
       message: fields.message.value.trim()
     };
 
@@ -262,11 +247,8 @@
       'שם מלא': data.name,
       'טלפון': data.phone,
       'תחום עניין': data.interest,
-      'דרך מועדפת לחזרה': data.prefer,
       'הודעה': data.message || '(לא נכתבה הודעה)'
     };
-    // Web3Forms uses the "email" field as the reply-to address.
-    if (data.email) payload.email = data.email;
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'שולח…';
@@ -292,7 +274,7 @@
       .then(function () {
         clearTimeout(timer);
         submitBtn.disabled = false;
-        submitBtn.textContent = 'שליחת הפנייה';
+        submitBtn.textContent = 'שליחה';
       });
   });
 
