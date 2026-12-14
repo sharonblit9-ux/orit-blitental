@@ -4,11 +4,15 @@
 
   /* ------------------------------------------------------------------
      Contact form delivery.
-     Submissions are posted to FormSubmit, which forwards them by email.
-     To change the recipient, replace the address (or FormSubmit alias)
-     at the end of this URL. No other code changes are needed.
+     Submissions are posted to a managed form service that forwards them
+     by email to Orit. Two services are supported:
+       1. Web3Forms: used when WEB3FORMS_KEY holds an access key.
+       2. FormSubmit: used otherwise (recipient is in the URL below).
+     The access key is a public identifier by design, not a secret.
      ------------------------------------------------------------------ */
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/oritblit@gmail.com';
+  var WEB3FORMS_KEY = '';
+  var FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/oritblit@gmail.com';
+  var SEND_TIMEOUT_MS = 20000;
   var WHATSAPP_NUMBER = '972545255932';
 
   var doc = document;
@@ -245,30 +249,44 @@
       return;
     }
 
-    var payload = {
-      _subject: 'פנייה חדשה מהאתר: ' + data.interest + ' · ' + data.name,
-      _template: 'table',
-      _captcha: 'false',
+    var subject = 'פנייה חדשה מהאתר: ' + data.interest + ' · ' + data.name;
+    var fieldsOut = {
       'שם מלא': data.name,
       'טלפון': data.phone,
       'תחום עניין': data.interest,
       'דרך מועדפת לחזרה': data.prefer,
       'הודעה': data.message || '(לא נכתבה הודעה)'
     };
-    if (data.email) {
-      payload.email = data.email;
-      payload._replyto = data.email;
+    var url, payload = {}, key;
+
+    if (WEB3FORMS_KEY) {
+      url = 'https://api.web3forms.com/submit';
+      payload.access_key = WEB3FORMS_KEY;
+      payload.subject = subject;
+      payload.from_name = 'האתר של אורית מוקה בליטנטל';
+      if (data.email) { payload.email = data.email; payload.replyto = data.email; }
+    } else {
+      url = FORMSUBMIT_ENDPOINT;
+      payload._subject = subject;
+      payload._template = 'table';
+      payload._captcha = 'false';
+      if (data.email) { payload.email = data.email; payload._replyto = data.email; }
     }
+    for (key in fieldsOut) payload[key] = fieldsOut[key];
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'שולח…';
     statusEl.textContent = '';
     statusEl.className = 'form-status';
 
-    fetch(FORM_ENDPOINT, {
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, SEND_TIMEOUT_MS);
+
+    fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
     })
       .then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (json) {
@@ -278,6 +296,7 @@
       })
       .catch(function () { showFailure(data); })
       .then(function () {
+        clearTimeout(timer);
         submitBtn.disabled = false;
         submitBtn.textContent = 'שליחת הפנייה';
       });
