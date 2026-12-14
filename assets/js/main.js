@@ -51,6 +51,7 @@
       else a.removeAttribute('aria-current');
     });
   }
+  // A section's data-spy names the menu item it belongs to (the programmes count as "what I offer").
   var chapters = Array.prototype.slice.call(doc.querySelectorAll('[data-spy]'));
   var currentChapter = null;
   function findChapter() {
@@ -58,13 +59,29 @@
     var id = '';
     chapters.forEach(function (c) {
       var r = c.getBoundingClientRect();
-      if (r.top <= line && r.bottom > line) id = c.id;
+      if (r.top <= line && r.bottom > line) id = c.getAttribute('data-spy') || c.id;
     });
     if (id !== currentChapter) {
       currentChapter = id;
       markChapter(id);
     }
     siteHead.classList.toggle('is-scrolled', window.pageYOffset > 8);
+  }
+
+  /* ---------- Quiet entrances: each block fades up once, the first time it is seen ---------- */
+  var reveals = Array.prototype.slice.call(doc.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          seen.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { seen.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
 
   /* ---------- Programme buttons pre-select the subject in the form ---------- */
@@ -97,7 +114,7 @@
      Stays in its corner on every part of the page. It steps aside only
      when it would sit on top of the contact form (narrow screens, where
      the form fills the width), or while the visitor is typing on a touch
-     screen. On wide screens the form sits on the other side of the page. */
+     screen. */
   var quick = doc.getElementById('wa');
   var formCard = doc.querySelector('.form-card');
   var typing = false;
@@ -119,7 +136,14 @@
     ticking = true;
     requestAnimationFrame(function () { ticking = false; placeQuickContact(); findChapter(); });
   }
-  window.addEventListener('scroll', schedule, { passive: true });
+  // A second pass once scrolling settles, so the menu and the button always end in the right state.
+  var settle;
+  function scheduleSettled() {
+    schedule();
+    clearTimeout(settle);
+    settle = setTimeout(function () { placeQuickContact(); findChapter(); }, 160);
+  }
+  window.addEventListener('scroll', scheduleSettled, { passive: true });
   window.addEventListener('resize', schedule);
   var touch = window.matchMedia ? window.matchMedia('(hover: none)') : { matches: false };
   formCard.addEventListener('focusin', function (e) {

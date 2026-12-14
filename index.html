@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>אורית מוקה בליטנטל | אשת חינוך: ליווי בתי ספר וקהילות, סדנאות ולמידה אישית</title>
 <meta name="description" content="אורית מוקה בליטנטל, אשת חינוך ויזמית סביבתית. מלווה בתי ספר, צוותים, קהילות וארגונים, מנחה סדנאות ומלמדת ילדים ומבוגרים. תוכנית גפ&quot;ן 47654, ליווי קהילתי וארגוני, מרחבי קש&quot;יו, לימודי ימימה לנשים, לחיות בשפע ושיעורים פרטיים.">
-<meta name="theme-color" content="#fbf9f5">
+<meta name="theme-color" content="#f1ede4">
 <link rel="canonical" href="https://sharonblit9-ux.github.io/orit-blitental/">
 
 <meta property="og:type" content="website">
@@ -25,8 +25,8 @@
 <script>document.documentElement.className = 'js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400..800&family=Heebo:wght@400..700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/orit-portrait.webp" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..700&family=Heebo:wght@300..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/odt-circle-wide.webp" type="image/webp" media="(min-width: 701px)">
 <link rel="stylesheet" href="assets/css/style.css">
 
 <script type="application/ld+json">
@@ -51,346 +51,443 @@
 <body>
 <a class="skip-link" href="#main">דילוג לתוכן</a>
 
-<header class="site-head" id="top">
-  <div class="wrap head-row">
-    <a class="brand" href="#main">אורית מוקה בליטנטל</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">תפריט</button>
+<!-- One page. Every menu item scrolls to a section of this page. -->
+<header class="site-head">
+  <div class="head-row">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>אורית מוקה בליטנטל</a>
     <nav class="nav" id="site-nav" aria-label="ניווט ראשי">
+      <a href="#top">ראשי</a>
       <a href="#offer">מה אני מציעה</a>
-      <a href="#about">קצת עליי</a>
-      <a href="#voices">מהשטח</a>
-      <a class="btn btn--small" href="#contact">השאירו פרטים</a>
+      <a href="#about">אודות</a>
+      <a href="#action">אורית בפעולה</a>
+      <a href="#voices">המלצות</a>
+      <a href="#podcast">פודקאסט</a>
+      <a class="btn nav-cta" href="#contact">יצירת קשר</a>
     </nav>
+    <div class="head-actions">
+      <a class="btn btn--small head-cta" href="#contact">יצירת קשר</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">תפריט</button>
+    </div>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
 
-  <!-- ============ Opening ============ -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-grid">
-      <div class="hero-text">
-        <h1 id="hero-title">אני אורית, אשת חינוך. מחברת בין אנשים, מקום, טבע וקהילה.</h1>
-        <p class="lead">מלווה בתי ספר, צוותים, קהילות וארגונים, מנחה סדנאות, ומלמדת ילדים ומבוגרים. אחרי שמונה שנים בכיתה וארבע שנים בניהול בית ספר.</p>
-        <div class="actions">
-          <a class="btn" href="#contact">השאירו פרטים</a>
-          <a class="btn btn--line" href="https://wa.me/972545255932?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%D7%99%D7%AA%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9C%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%99%D7%95%D7%AA%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9A.%20%D7%AA%D7%95%D7%93%D7%94%21" target="_blank" rel="noopener">
-            <svg class="wa-glyph" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#wa-icon"/></svg>
-            שיחה בוואטסאפ
-          </a>
-        </div>
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title" data-spy="top">
+    <div class="hero-panel">
+      <picture class="hero-bg">
+        <source media="(max-width: 700px)" srcset="assets/img/odt-circle-800.webp" type="image/webp">
+        <img src="assets/img/odt-circle-wide.webp" width="1240" height="700" alt="" fetchpriority="high">
+      </picture>
+
+      <div class="hero-top">
+        <p class="pill">חינוך · קהילה · סביבה</p>
+        <p class="hero-note">אם נצא יחד, נגיע למקומות נפלאים</p>
       </div>
-      <div class="hero-panel">
-        <figure class="hero-photo">
+
+      <div class="hero-main">
+        <div class="hero-text">
+          <h1 id="hero-title">אני אורית, אשת חינוך. מחברת בין <em>אנשים, מקום, טבע וקהילה.</em></h1>
+          <p class="hero-lead">מלווה בתי ספר, צוותים, קהילות וארגונים, מנחה סדנאות, ומלמדת ילדים ומבוגרים.</p>
+          <div class="actions">
+            <a class="btn btn--light" href="#contact">השאירו פרטים</a>
+            <a class="btn btn--glass btn--icon" href="https://wa.me/972545255932?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%D7%99%D7%AA%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9C%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%99%D7%95%D7%AA%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9A.%20%D7%AA%D7%95%D7%93%D7%94%21" target="_blank" rel="noopener">
+              <svg class="wa-glyph" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#wa-icon"/></svg>
+              שיחה בוואטסאפ
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="אורית בקצרה">
+          <div class="hero-who">
+            <picture>
+              <source srcset="assets/img/orit-portrait.webp" type="image/webp">
+              <img src="assets/img/orit-portrait.jpg" width="512" height="640" alt="אורית מוקה בליטנטל">
+            </picture>
+            <p><b>אורית מוקה בליטנטל</b>אשת חינוך ויזמית סביבתית</p>
+          </div>
+          <ul>
+            <li><b>8 שנים</b><span>מורה ומחנכת בבתי ספר יסודיים</span></li>
+            <li><b>4 שנים</b><span>מנהלת בית הספר הדמוקרטי "אלומות"</span></li>
+            <li><b>היום</b><span>מלמדת, מלווה ומנחה</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <ul class="hero-strip" aria-label="מה מחבר את כל העשייה">
+        <li>אדם</li><li>מקום</li><li>טבע</li><li>קהילה</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 01 · What I offer ============ -->
+  <section class="sec offer" id="offer" aria-labelledby="offer-h" data-spy="offer">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <div>
+          <p class="label"><span dir="ltr">(01)</span> מה אני מציעה</p>
+          <h2 id="offer-h">ארבעה תחומי עבודה, <em>לפי מי שאתם.</em></h2>
+        </div>
+        <a class="btn btn--ghost" href="#programs">לשש התוכניות</a>
+      </header>
+
+      <div class="rows">
+        <article class="row" id="schools" data-reveal>
+          <p class="row-num" dir="ltr">(01)</p>
+          <h3>בתי ספר וצוותי חינוך</h3>
+          <div class="row-body">
+            <p>תוכנית גפ״ן לכל קהילת בית הספר, וגם ליווי שנתי והכשרות לצוות ולהנהלה: מיפוי, צוותי פיתוח ותוכנית פעולה. עובדים על מנהיגות וניהול, פדגוגיה, אקלים וקשר עם הקהילה.</p>
+            <p class="row-note">חלק מהתהליכים אני מנחה יחד עם אורי, שותפי להנחיה. אפשר לממן דרך גפ״ן.</p>
+          </div>
+          <a class="btn btn--ghost btn--small" href="#contact" data-interest="accompany">לשיחה</a>
+        </article>
+
+        <article class="row" id="communities" data-reveal>
+          <p class="row-num" dir="ltr">(02)</p>
+          <h3>קהילות, ארגונים ורשויות</h3>
+          <div class="row-body">
+            <p>ליווי קהילתי וארגוני שנבנה יחד איתכם, כתהליך מתמשך או כמפגש חד־פעמי. וגם הקמה והפעלה של מרחבי קש״יו: קהילה, שיתופיות, יזמות ולמידה.</p>
+          </div>
+          <a class="btn btn--ghost btn--small" href="#contact" data-interest="accompany">לשיחה</a>
+        </article>
+
+        <article class="row" id="workshops" data-reveal>
+          <p class="row-num" dir="ltr">(03)</p>
+          <h3>סדנאות, סיורים ולמידה בחוץ</h3>
+          <div class="row-body">
+            <p>לצוות, לקהילה או לקבוצה. כמפגש חד־פעמי, או כחלק מתהליך ליווי.</p>
+            <ul class="tags">
+              <li>סדנאות ODT</li>
+              <li>קיימות וחינוך סביבתי</li>
+              <li>STEM וחינוך חדשני</li>
+              <li>סיורים לימודיים</li>
+              <li>משחקי הרפתקה</li>
+              <li>הרצאות וסדנאות חווייתיות</li>
+            </ul>
+            <p class="row-note">בין הסדנאות: "כי האדם עץ השדה", על משבר האקלים, תרבות הצריכה, ומה אנחנו יכולים לשנות.</p>
+          </div>
+          <a class="btn btn--ghost btn--small" href="#contact" data-interest="workshops">לשיחה</a>
+        </article>
+
+        <article class="row" id="personal" data-reveal>
+          <p class="row-num" dir="ltr">(04)</p>
+          <h3>למידה אישית ובקבוצות קטנות</h3>
+          <div class="row-body">
+            <p>שיעורים פרטיים לתלמידים בכל הגילאים, לימודי ימימה לנשים, וסדנת "לחיות בשפע" למבוגרים.</p>
+          </div>
+          <a class="btn btn--ghost btn--small" href="#contact" data-interest="lessons">לשיחה</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · The six programmes ============ -->
+  <section class="panel programs" id="programs" aria-labelledby="programs-h" data-spy="offer">
+    <div class="wrap prog-grid">
+      <header class="prog-intro" data-reveal>
+        <p class="label"><span dir="ltr">(02)</span> התוכניות</p>
+        <h2 id="programs-h">שש תוכניות. <em>לכל אחת קהל משלה.</em></h2>
+        <p>כל תוכנית מותאמת למי שמשתתף בה. מצאתם אחת שמדברת אליכם? כתבו לי, ונבדוק יחד אם היא מתאימה.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card" id="program-gefen" data-reveal>
+          <p class="card-num" dir="ltr">01</p>
+          <p class="card-tag">לבתי ספר · תוכנית גפ״ן <span dir="ltr">47654</span></p>
+          <h3>אם נצא יחד נגיע למקומות נפלאים</h3>
+          <p>סדנה תהליכית לכל קהילת בית הספר, בדגש על למידה מבוססת מקום. כל משתתף מזהה את החוזקות שלו ובונה מפת הגשמה אישית, ואז מחברים את החלום האישי לחזון של בית הספר.</p>
+          <p class="card-for">תלמידים, צוות והורים. במימון גפ״ן.</p>
+          <a class="link" href="#contact" data-interest="gefen">לשיחה על התוכנית</a>
+        </article>
+
+        <article class="card" id="program-org" data-reveal>
+          <p class="card-num" dir="ltr">02</p>
+          <p class="card-tag">לקהילות ולארגונים</p>
+          <h3>ליווי קהילתי וארגוני</h3>
+          <p>תהליך שנבנה יחד איתכם, לפי הצרכים של הקהילה או הארגון. מדייקים את החזון, מחזקים את שיתוף הפעולה, ועובדים עם ההנהגה על הובלה גם בתקופות של משבר ושינוי.</p>
+          <p class="card-for">קהילות, ארגונים, רשויות מקומיות ובתי ספר.</p>
+          <a class="link" href="#contact" data-interest="accompany">לשיחה על ליווי</a>
+        </article>
+
+        <article class="card" id="program-kashio" data-reveal>
+          <p class="card-num" dir="ltr">03</p>
+          <p class="card-tag">לקהילות ולרשויות</p>
+          <h3>מרחבי קש״יו <span class="latin" dir="ltr">WE Me</span></h3>
+          <p>קהילה, שיתופיות, יזמות ולמידה. אני מלווה בהקמה ובהפעלה של מרחבים שבהם אנשים בכל גיל לומדים זה מזה, יוזמים ונפגשים: שיתופי ידע, קהילה לומדת, לוח יוזמות ומרכז מקומי לעבודה ולמפגש.</p>
+          <p class="card-for">קהילות, בתי ספר ורשויות מקומיות.</p>
+          <a class="link" href="#contact" data-interest="kashio">לשיחה על מרחבי קש״יו</a>
+        </article>
+
+        <article class="card" id="program-lessons" data-reveal>
+          <p class="card-num" dir="ltr">04</p>
+          <p class="card-tag">להורים ולתלמידים</p>
+          <h3>הוראה מותאמת אישית</h3>
+          <p>שיעורים פרטיים אצלכם בבית, לכל הגילאים. אני מלמדת כל תלמידה ותלמיד בדרך שמתאימה להם: תרגול הדרגתי, חיזוק מיומנויות למידה, והכנה לבחינות, לעבודות ולבגרויות.</p>
+          <p class="card-for">תלמידות ותלמידים בכל הגילאים.</p>
+          <a class="link" href="#contact" data-interest="lessons">לתיאום שיעור</a>
+        </article>
+
+        <article class="card" id="program-yemima" data-reveal>
+          <p class="card-num" dir="ltr">05</p>
+          <p class="card-tag">לנשים</p>
+          <h3>לימודי ימימה לנשים</h3>
+          <p>לימודי הכרה תודעתית, בחברותא נשית קטנה. נפגשות פעם בשבוע, פנים אל פנים, באזור השרון, וממשיכות כל עוד הקבוצה רוצה.</p>
+          <p class="card-for">נשים, בקבוצה קטנה.</p>
+          <a class="link" href="#contact" data-interest="yemima">לשיחה על הצטרפות</a>
+        </article>
+
+        <article class="card" id="program-shefa" data-reveal>
+          <p class="card-num" dir="ltr">06</p>
+          <p class="card-tag">למבוגרים</p>
+          <h3>לחיות בשפע</h3>
+          <p>סדנה בקבוצה קטנה, בהשראת הספר "חשוב והתעשר" של נפוליאון היל. לומדים בחברותא את 13 הצעדים שבספר ומתרגלים מיינדפולנס ותנועה, ב־6 עד 10 מפגשים.</p>
+          <p class="card-for">הסדנה אינה ייעוץ פיננסי, ואין בה הבטחה לתוצאות כלכליות.</p>
+          <a class="link" href="#contact" data-interest="shefa">לשיחה על הסדנה</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · About ============ -->
+  <section class="sec about" id="about" aria-labelledby="about-h" data-spy="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <figure class="arch" data-reveal>
           <picture>
             <source srcset="assets/img/orit-portrait.webp" type="image/webp">
-            <img src="assets/img/orit-portrait.jpg" width="512" height="640" alt="אורית מוקה בליטנטל, מחייכת, עם משקפיים ושיער מתולתל" fetchpriority="high">
+            <img src="assets/img/orit-portrait.jpg" width="512" height="640" alt="אורית מוקה בליטנטל, מחייכת, עם משקפיים ושיער מתולתל" loading="lazy">
           </picture>
-          <figcaption><b>אורית מוקה בליטנטל</b> אשת חינוך ויזמית סביבתית</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ What I offer ============ -->
-  <section class="offer" id="offer" aria-labelledby="offer-h" data-spy>
-
-    <!-- The index: one line per audience, each jumps to its part -->
-    <div class="who">
-      <div class="wrap">
-        <h2 id="offer-h">מה אני מציעה, ולמי</h2>
-        <nav class="who-list" aria-label="לפי קהל">
-          <a href="#schools"><b>בתי ספר וצוותי חינוך</b><span>תוכנית גפ״ן, ליווי והכשרות</span></a>
-          <a href="#communities"><b>קהילות, ארגונים ורשויות</b><span>ליווי קהילתי ומרחבי קש״יו</span></a>
-          <a href="#personal"><b>נשים ומבוגרים</b><span>לימודי ימימה, לחיות בשפע</span></a>
-          <a href="#program-lessons"><b>הורים ותלמידים</b><span>שיעורים פרטיים בבית</span></a>
-        </nav>
-      </div>
-    </div>
-
-    <!-- Schools -->
-    <section class="split" id="schools" aria-labelledby="schools-h">
-      <div class="split-text">
-        <h3 class="group-h" id="schools-h">לבתי ספר ולצוותי חינוך</h3>
-
-        <article class="prog" id="gefen">
-          <p class="prog-tag">תוכנית גפ״ן <b dir="ltr">47654</b></p>
-          <h4>אם נצא יחד נגיע למקומות נפלאים</h4>
-          <p>סדנה תהליכית לכל קהילת בית הספר, בדגש על למידה מבוססת מקום. כל משתתף מזהה את החוזקות שלו ובונה מפת הגשמה אישית, ואז מחברים את החלום האישי לחזון של בית הספר.</p>
-          <p class="prog-for"><b>למי</b> תלמידים, צוות והורים. במימון גפ״ן.</p>
-          <a class="more" href="#contact" data-interest="gefen">לשיחה על התוכנית</a>
-        </article>
-
-        <article class="prog" id="school-year">
-          <h4>ליווי והכשרות לצוות ולהנהלה</h4>
-          <p>תהליך שנתי שנתפר לפי בית הספר: מיפוי, צוותי פיתוח ותוכנית פעולה. עובדים על מנהיגות וניהול, פדגוגיה, אקלים וקשר עם הקהילה. חלק מהתהליכים אני מנחה יחד עם אורי, שותפי להנחיה.</p>
-          <p class="prog-for"><b>למי</b> הנהלות וצוותי חינוך. אפשר לממן דרך גפ״ן.</p>
-          <a class="more" href="#contact" data-interest="accompany">לשיחה על ליווי לבית הספר</a>
-        </article>
-      </div>
-      <figure class="split-photo">
-        <picture>
-          <source media="(max-width: 700px)" srcset="assets/img/craft-table-760.webp" type="image/webp">
-          <img src="assets/img/craft-table.webp" width="1080" height="900" alt="ידיים של משתתפות עובדות סביב שולחן בסדנה, עם ניירות צבעוניים, עלים וחומרים מהטבע" loading="lazy">
-        </picture>
-        <figcaption>עבודה בחומרים, מתוך סדנה.</figcaption>
-      </figure>
-    </section>
-
-    <!-- Communities and organisations -->
-    <section class="band" id="communities" aria-labelledby="communities-h">
-      <div class="wrap">
-        <h3 class="group-h" id="communities-h">לקהילות, לארגונים ולרשויות מקומיות</h3>
-      </div>
-      <figure class="band-photo">
-        <picture>
-          <source media="(max-width: 700px)" srcset="assets/img/yarn-circle-1100.webp" type="image/webp">
-          <img src="assets/img/yarn-circle.webp" width="1880" height="520" alt="משתתפים עומדים במעגל בחוץ ומחזיקים חוטי צמר כחולים שנמתחים ביניהם ויוצרים רשת" loading="lazy">
-        </picture>
-        <figcaption class="wrap">רשת של קשרים, מתוך סדנה קבוצתית.</figcaption>
-      </figure>
-      <div class="wrap">
-        <div class="duo">
-          <article class="prog" id="program-org">
-            <h4>ליווי קהילתי וארגוני</h4>
-            <p>תהליך שנבנה יחד איתכם, לפי הצרכים של הקהילה או הארגון. מדייקים את החזון, מחזקים את שיתוף הפעולה, ועובדים עם ההנהגה על הובלה גם בתקופות של משבר ושינוי. תהליך מתמשך או מפגש חד־פעמי.</p>
-            <p class="prog-for"><b>למי</b> קהילות, ארגונים, רשויות מקומיות ובתי ספר.</p>
-            <a class="more" href="#contact" data-interest="accompany">לשיחה על ליווי</a>
-          </article>
-
-          <article class="prog" id="program-kashio">
-            <h4>מרחבי קש״יו <span class="latin" dir="ltr">WE Me</span></h4>
-            <p>קהילה, שיתופיות, יזמות ולמידה. אני מלווה בהקמה ובהפעלה של מרחבים שבהם אנשים בכל גיל לומדים זה מזה, יוזמים ונפגשים: שיתופי ידע, קהילה לומדת, לוח יוזמות ומרכז מקומי לעבודה ולמפגש.</p>
-            <p class="prog-for"><b>למי</b> קהילות, בתי ספר ורשויות מקומיות.</p>
-            <a class="more" href="#contact" data-interest="kashio">לשיחה על מרחבי קש״יו</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Workshops and activities -->
-    <section class="split split--flip" id="workshops" aria-labelledby="workshops-h">
-      <div class="split-text">
-        <h3 class="group-h" id="workshops-h">סדנאות, סיורים ולמידה בחוץ</h3>
-        <p class="group-lead">לצוות, לקהילה או לקבוצה. כמפגש חד־פעמי, או כחלק מתהליך ליווי.</p>
-        <ul class="acts">
-          <li><b>סדנאות ODT</b> <span>למידה חווייתית בחוץ, בקשר עם הסביבה הקרובה.</span></li>
-          <li><b>קיימות וחינוך סביבתי</b> <span>סדנת "כי האדם עץ השדה": משבר האקלים, תרבות הצריכה, ומה אנחנו יכולים לשנות.</span></li>
-          <li><b>STEM וחינוך חדשני</b> <span>חקר, פרויקטים ולמידה מבוססת אתגר.</span></li>
-          <li><b>סיורים לימודיים ומשחקי הרפתקה</b> <span>למבוגרים ולילדים.</span></li>
-          <li><b>הרצאות וסדנאות חווייתיות</b> <span>לצוותים, לקהילות ולקבוצות.</span></li>
-        </ul>
-        <a class="more" href="#contact" data-interest="workshops">לשיחה על סדנה או סיור</a>
-      </div>
-      <figure class="split-photo">
-        <picture>
-          <source media="(max-width: 700px)" srcset="assets/img/odt-circle-800.webp" type="image/webp">
-          <img src="assets/img/odt-circle-wide.webp" width="1240" height="700" alt="משתתפים יושבים במעגל על מחצלת בחוץ, כפות הרגליים נפגשות במרכז" loading="lazy">
-        </picture>
-        <figcaption>מעגל, מתוך סדנת ODT.</figcaption>
-      </figure>
-    </section>
-
-    <!-- Personal learning -->
-    <section class="trio-sec" id="personal" aria-labelledby="personal-h">
-      <div class="wrap">
-        <h3 class="group-h" id="personal-h">למידה אישית ובקבוצות קטנות</h3>
-        <div class="trio">
-          <article class="prog" id="program-lessons">
-            <p class="prog-tag">להורים ולתלמידים</p>
-            <h4>הוראה מותאמת אישית</h4>
-            <p>שיעורים פרטיים אצלכם בבית, לכל הגילאים. אני מלמדת כל תלמידה ותלמיד בדרך שמתאימה להם: תרגול הדרגתי, חיזוק מיומנויות למידה, והכנה לבחינות, לעבודות ולבגרויות.</p>
-            <a class="more" href="#contact" data-interest="lessons">לתיאום שיעור</a>
-          </article>
-
-          <article class="prog" id="program-yemima">
-            <p class="prog-tag">לנשים</p>
-            <h4>לימודי ימימה לנשים</h4>
-            <p>לימודי הכרה תודעתית, בחברותא נשית קטנה. נפגשות פעם בשבוע, פנים אל פנים, באזור השרון, וממשיכות כל עוד הקבוצה רוצה.</p>
-            <a class="more" href="#contact" data-interest="yemima">לשיחה על הצטרפות</a>
-          </article>
-
-          <article class="prog" id="program-shefa">
-            <p class="prog-tag">למבוגרים</p>
-            <h4>לחיות בשפע</h4>
-            <p>סדנה בקבוצה קטנה, בהשראת הספר "חשוב והתעשר" של נפוליאון היל. לומדים בחברותא את 13 הצעדים שבספר ומתרגלים מיינדפולנס ותנועה, ב־6 עד 10 מפגשים. הסדנה אינה ייעוץ פיננסי, ואין בה הבטחה לתוצאות כלכליות.</p>
-            <a class="more" href="#contact" data-interest="shefa">לשיחה על הסדנה</a>
-          </article>
-        </div>
-      </div>
-    </section>
-  </section>
-
-  <!-- ============ About ============ -->
-  <section class="about" id="about" aria-labelledby="about-h" data-spy>
-    <div class="wrap">
-      <div class="about-top">
-        <figure class="about-photo">
-          <img src="assets/img/orit-facilitating.webp" width="570" height="1140" alt="אורית עומדת בגינה ומנחה סדנה, חוטי צמר כחולים נמתחים סביבה" loading="lazy">
-          <figcaption>בהנחיית סדנה.</figcaption>
+          <figcaption><b>אורית מוקה בליטנטל</b>אשת חינוך ויזמית סביבתית</figcaption>
         </figure>
 
-        <div class="about-text">
-          <h2 id="about-h">נעים להכיר</h2>
+        <div class="about-text" data-reveal>
+          <p class="label"><span dir="ltr">(03)</span> אודות</p>
+          <h2 id="about-h">נעים להכיר, <em>אני אורית.</em></h2>
           <p class="about-lead">התחלתי כרואת חשבון. בתחילת 2011 עזבתי את המשרד, כי רציתי לעסוק בחינוך.</p>
           <p>מאז לימדתי, חינכתי וניהלתי בית ספר, והיום אני מלמדת, מלווה צוותים וקהילות ומנחה סדנאות. אני יזמית חינוכית וסביבתית, אמא לשלושה, וגרה בכפר יונה.</p>
-          <p>בכל מה שאני עושה חוזר אותו דבר: הקשר בין אדם, מקום, טבע וקהילה.</p>
+          <p class="belief">בכל מה שאני עושה חוזר אותו דבר: הקשר בין אדם, מקום, טבע וקהילה.</p>
         </div>
       </div>
 
       <ol class="path" aria-label="הדרך המקצועית">
-        <li><b>עד 2011</b><span>רואת חשבון, שותפה במשרד</span></li>
-        <li><b>שמונה שנים</b><span>מורה ומחנכת בבתי ספר יסודיים, בבת ים ובנתניה</span></li>
-        <li><b><span dir="ltr">2019–2023</span></b><span>מנהלת בית הספר הדמוקרטי "אלומות" בנתניה</span></li>
-        <li><b>היום</b><span>מורה למדעים ולמקצועות הומניים בהרצליה, מלווה ומנחה</span></li>
+        <li data-reveal><i dir="ltr">01</i><b>עד 2011</b><span>רואת חשבון, שותפה במשרד</span></li>
+        <li data-reveal><i dir="ltr">02</i><b>שמונה שנים</b><span>מורה ומחנכת בבתי ספר יסודיים, בבת ים ובנתניה</span></li>
+        <li data-reveal><i dir="ltr">03</i><b><span dir="ltr">2019–2023</span></b><span>מנהלת בית הספר הדמוקרטי "אלומות" בנתניה</span></li>
+        <li data-reveal><i dir="ltr">04</i><b>היום</b><span>מורה למדעים ולמקצועות הומניים בהרצליה, מלווה ומנחה</span></li>
       </ol>
 
-      <p class="creds"><b>השכלה והכשרה</b> תואר שני בניהול וארגון מערכות חינוך, תואר ראשון במנהל עסקים וחשבונאות, קורס הכשרת מנהלים של "אבני ראשה", ותוכנית "המהפכה" (מסלול המומחים) בבית ברל.</p>
+      <p class="creds" data-reveal><b>השכלה והכשרה</b> תואר שני בניהול וארגון מערכות חינוך, תואר ראשון במנהל עסקים וחשבונאות, קורס הכשרת מנהלים של "אבני ראשה", ותוכנית "המהפכה" (מסלול המומחים) בבית ברל.</p>
     </div>
   </section>
 
-  <!-- ============ Feedback from the field ============
+  <!-- ============ 04 · Orit in action ============ -->
+  <section class="panel action" id="action" aria-labelledby="action-h" data-spy="action">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <div>
+          <p class="label"><span dir="ltr">(04)</span> אורית בפעולה</p>
+          <h2 id="action-h">כך זה נראה <em>בשטח.</em></h2>
+        </div>
+        <p class="sec-side">כמה רגעים מתוך סדנאות: במעגל, בחוץ, ועם חומרים מהטבע.</p>
+      </header>
+
+      <div class="bento">
+        <figure class="tile tile--wide" data-reveal>
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/img/yarn-circle-1100.webp" type="image/webp">
+            <img src="assets/img/yarn-circle.webp" width="1880" height="520" alt="משתתפים עומדים במעגל בחוץ ומחזיקים חוטי צמר כחולים שנמתחים ביניהם ויוצרים רשת" loading="lazy">
+          </picture>
+          <figcaption>רשת של קשרים, סדנה קבוצתית</figcaption>
+        </figure>
+        <figure class="tile tile--tall" data-reveal>
+          <img src="assets/img/orit-facilitating.webp" width="570" height="1140" alt="אורית עומדת בגינה ומנחה סדנה, חוטי צמר כחולים נמתחים סביבה" loading="lazy">
+          <figcaption>בהנחיית סדנה</figcaption>
+        </figure>
+        <figure class="tile" data-reveal>
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/img/craft-table-760.webp" type="image/webp">
+            <img src="assets/img/craft-table.webp" width="1080" height="900" alt="ידיים של משתתפות עובדות סביב שולחן בסדנה, עם ניירות צבעוניים, עלים וחומרים מהטבע" loading="lazy">
+          </picture>
+          <figcaption>עבודה בחומרים</figcaption>
+        </figure>
+        <figure class="tile" data-reveal>
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/img/odt-circle-800.webp" type="image/webp">
+            <img src="assets/img/odt-circle-wide.webp" width="1240" height="700" alt="משתתפים יושבים במעגל על מחצלת בחוץ, כפות הרגליים נפגשות במרכז" loading="lazy">
+          </picture>
+          <figcaption>מעגל, סדנת ODT</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · Testimonials ============
        To add a quote: copy a <figure class="voice"> block into .voice-row.
        Quote word for word, and leave out names and identifying details unless publication was approved. -->
-  <section class="voices" id="voices" aria-labelledby="voices-h" data-spy>
+  <section class="panel voices" id="voices" aria-labelledby="voices-h" data-spy="voices">
     <div class="wrap">
-      <h2 id="voices-h">מהשטח</h2>
+      <header class="voices-head" data-reveal>
+        <p class="label"><span dir="ltr">(05)</span> המלצות</p>
+        <h2 id="voices-h">מה אומרים <em>מי שעבדו איתי.</em></h2>
+      </header>
 
-      <figure class="voice voice--lead">
+      <figure class="voice voice--lead" data-reveal>
         <blockquote>
           <p>הליווי של אורי ואורית, בבניית עקרונות החוקה הבית ספרית, פשוט עזר לי כמנהל בית הספר, לרתום את כל הקהילה- תלמידים, צוות וילדים, להכיר בחשיבות החוקה. זו הייתה קפיצה משמעותית ורגע היסטורי. אורי ואורית באו עם הרבה נסיון והכי חשוב, חיו את השטח והניעו את האנשים, לעשות ולהשפיע.</p>
         </blockquote>
-        <figcaption><b>מנהל בית ספר</b> על ליווי משותף של אורי ואורית בבניית החוקה הבית־ספרית</figcaption>
+        <figcaption><b>מנהל בית ספר</b>על ליווי משותף של אורי ואורית בבניית החוקה הבית־ספרית</figcaption>
       </figure>
 
       <div class="voice-row">
-        <figure class="voice">
+        <figure class="voice" data-reveal>
           <blockquote>
             <p>ההכשרה הזו הפכה למקום בטוח ליצירה משותפת ולשיח כנה. בזכות המפגשים, כל איש צוות הרגיש שייך, משמעותי, ושיש לו מקום להשפיע.</p>
           </blockquote>
-          <figcaption><b>משוב צוות</b> על הכשרה לצוות</figcaption>
+          <figcaption><b>משוב צוות</b>על הכשרה לצוות</figcaption>
         </figure>
-        <figure class="voice">
+        <figure class="voice" data-reveal>
           <blockquote>
             <p>הליווי העניק לנו כלים פרקטיים שיישמנו מיד בשטח. פתאום החזון הופך לפרקטיקה, השיעורים מרתקים יותר, והתגובות של התלמידים מדהימות!</p>
           </blockquote>
-          <figcaption><b>משוב צוות</b> על תהליך ליווי</figcaption>
+          <figcaption><b>משוב צוות</b>על תהליך ליווי</figcaption>
         </figure>
-        <figure class="voice">
+        <figure class="voice" data-reveal>
           <blockquote>
             <p>[…] וכמובן לאורית שלא מוותרת לנו ומוציאה מאיתנו כוחות חדשים ומחודשים. […] נתתן לנו השראה וכיף אדיר. תודה, תודה, תודה.</p>
           </blockquote>
-          <figcaption><b>מנהלת בית ספר</b> מתוך הודעת וואטסאפ בתום טיול משותף</figcaption>
+          <figcaption><b>מנהלת בית ספר</b>מתוך הודעת וואטסאפ בתום טיול משותף</figcaption>
         </figure>
       </div>
       <p class="fine">המשובים מובאים כלשונם. שמות ופרטים מזהים הושמטו, וההשמטות מסומנות ב־[…].</p>
-
-      <!-- Media: to add another item, copy this <article class="listen"> block. -->
-      <article class="listen" id="media" aria-labelledby="media-h">
-        <div class="listen-text">
-          <p class="prog-tag">להאזנה</p>
-          <h3 id="media-h">להוביל שינויים באומץ ולהנות מהדרך בחינוך וקהילה</h3>
-          <p>התארחתי בפודקאסט "ללטש את היהלום הפנימי". שיחה של כ־46 דקות.</p>
-        </div>
-        <div class="listen-player">
-          <iframe src="https://open.spotify.com/embed/episode/7pj7w2vHp43EJfYb3dRD45" title="נגן ספוטיפיי: להוביל שינויים באומץ ולהנות מהדרך בחינוך וקהילה" width="100%" height="152" loading="lazy" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-        </div>
-      </article>
     </div>
   </section>
 
-  <!-- ============ Contact ============ -->
-  <section class="contact" id="contact" aria-labelledby="contact-h">
-    <div class="wrap">
-      <header class="contact-head">
-        <h2 id="contact-h">בואו נדבר</h2>
-        <p class="lead">ספרו לי בכמה מילים מה אתם מחפשים, ואחזור אליכם. אפשר גם לכתוב לי ישר בוואטסאפ.</p>
-      </header>
+  <!-- ============ 06 · Podcast ============ -->
+  <section class="sec podcast" id="podcast" aria-labelledby="podcast-h" data-spy="podcast">
+    <div class="wrap podcast-grid">
+      <div data-reveal>
+        <p class="label"><span dir="ltr">(06)</span> פודקאסט</p>
+        <h2 id="podcast-h">להוביל שינויים באומץ, <em>וליהנות מהדרך.</em></h2>
+        <p class="podcast-text">התארחתי בפודקאסט "ללטש את היהלום הפנימי", בפרק "להוביל שינויים באומץ ולהנות מהדרך בחינוך וקהילה". שיחה של כ־46 דקות.</p>
+      </div>
+      <div class="player" data-reveal>
+        <iframe src="https://open.spotify.com/embed/episode/7pj7w2vHp43EJfYb3dRD45" title="נגן ספוטיפיי: להוביל שינויים באומץ ולהנות מהדרך בחינוך וקהילה" width="100%" height="152" loading="lazy" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+    </div>
+  </section>
 
-      <div class="contact-grid">
-        <div class="form-card">
-          <form id="contact-form" novalidate>
-            <h3>השאירו פרטים</h3>
+  <!-- ============ 07 · Contact ============ -->
+  <section class="panel contact" id="contact" aria-labelledby="contact-h" data-spy="contact">
+    <picture class="contact-bg">
+      <source media="(max-width: 700px)" srcset="assets/img/yarn-circle-1100.webp" type="image/webp">
+      <img src="assets/img/yarn-circle.webp" width="1880" height="520" alt="" loading="lazy">
+    </picture>
+    <div class="wrap contact-grid">
+      <div class="contact-text" data-reveal>
+        <p class="pill"><span dir="ltr">(07)</span> יצירת קשר</p>
+        <h2 id="contact-h">בואו <em>נדבר.</em></h2>
+        <p class="contact-lead">ספרו לי בכמה מילים מה אתם מחפשים, ואחזור אליכם. אפשר גם לכתוב לי ישר בוואטסאפ.</p>
+        <a class="btn btn--light btn--icon" href="https://wa.me/972545255932?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%D7%99%D7%AA%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9C%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%99%D7%95%D7%AA%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9A.%20%D7%AA%D7%95%D7%93%D7%94%21" target="_blank" rel="noopener">
+          <svg class="wa-glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#wa-icon"/></svg>
+          שיחה בוואטסאפ
+        </a>
+        <dl class="direct">
+          <div><dt>טלפון</dt><dd><a href="tel:+972545255932"><span dir="ltr">054-5255932</span></a></dd></div>
+          <div><dt>אימייל</dt><dd><a href="mailto:oritblit@gmail.com"><span dir="ltr">oritblit@gmail.com</span></a></dd></div>
+        </dl>
+      </div>
 
-            <div class="field-row">
-              <label for="f-name">שם מלא</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required>
-              <p class="error" id="err-name" hidden>נא למלא שם מלא.</p>
-            </div>
+      <div class="form-card" data-reveal>
+        <form id="contact-form" novalidate>
+          <h3>השאירו פרטים</h3>
 
-            <div class="field-row">
-              <label for="f-phone">טלפון</label>
-              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
-              <p class="error" id="err-phone" hidden>נא למלא מספר טלפון תקין.</p>
-            </div>
-
-            <div class="field-row">
-              <label for="f-interest">במה אתם מתעניינים?</label>
-              <select id="f-interest" name="interest">
-                <option value="">עוד לא החלטתי / משהו אחר</option>
-                <option value="gefen">תוכנית גפ״ן 47654</option>
-                <option value="accompany">ליווי לבית ספר, לקהילה או לארגון</option>
-                <option value="kashio">מרחבי קש״יו (WE Me)</option>
-                <option value="workshops">סדנאות וסיורים</option>
-                <option value="lessons">הוראה מותאמת אישית (שיעורים פרטיים)</option>
-                <option value="yemima">לימודי ימימה לנשים</option>
-                <option value="shefa">לחיות בשפע</option>
-              </select>
-            </div>
-
-            <div class="field-row">
-              <label for="f-message">כמה מילים <span class="opt">(לא חובה)</span></label>
-              <textarea id="f-message" name="message" rows="3"></textarea>
-            </div>
-
-            <div class="hp" aria-hidden="true">
-              <label for="f-website">אתר אינטרנט</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div class="field-row consent">
-              <label>
-                <input id="f-consent" name="consent" type="checkbox" required>
-                <span>אני מאשר/ת שהפרטים יישלחו לאורית, כדי שתחזור אליי. <button type="button" class="text-btn" data-open-privacy>מדיניות הפרטיות</button></span>
-              </label>
-              <p class="error" id="err-consent" hidden>נדרש אישור כדי לשלוח את הפנייה.</p>
-            </div>
-
-            <button class="btn btn--wide" id="submit-btn" type="submit">שליחה</button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
-
-          <div class="form-success" id="form-success" tabindex="-1" hidden>
-            <h3>הפנייה נשלחה</h3>
-            <p>קיבלתי את הפרטים, ואחזור אליכם בהקדם. אם זה דחוף, אפשר לכתוב לי גם בוואטסאפ.</p>
-            <button type="button" class="text-btn" id="form-again">שליחת פנייה נוספת</button>
+          <div class="field-row">
+            <label for="f-name">שם מלא</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <p class="error" id="err-name" hidden>נא למלא שם מלא.</p>
           </div>
-        </div>
 
-        <div class="direct">
-          <h3>או ישר אליי</h3>
-          <a class="btn btn--wa" href="https://wa.me/972545255932?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%D7%99%D7%AA%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9C%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%99%D7%95%D7%AA%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9A.%20%D7%AA%D7%95%D7%93%D7%94%21" target="_blank" rel="noopener">
-            <svg class="wa-glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><use href="#wa-icon"/></svg>
-            שיחה בוואטסאפ
-          </a>
-          <dl>
-            <div><dt>טלפון</dt><dd><a href="tel:+972545255932"><span dir="ltr">054-5255932</span></a></dd></div>
-            <div><dt>אימייל</dt><dd><a href="mailto:oritblit@gmail.com"><span dir="ltr">oritblit@gmail.com</span></a></dd></div>
-          </dl>
+          <div class="field-row">
+            <label for="f-phone">טלפון</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required>
+            <p class="error" id="err-phone" hidden>נא למלא מספר טלפון תקין.</p>
+          </div>
+
+          <div class="field-row">
+            <label for="f-interest">במה אתם מתעניינים?</label>
+            <select id="f-interest" name="interest">
+              <option value="">עוד לא החלטתי / משהו אחר</option>
+              <option value="gefen">תוכנית גפ״ן 47654</option>
+              <option value="accompany">ליווי לבית ספר, לקהילה או לארגון</option>
+              <option value="kashio">מרחבי קש״יו (WE Me)</option>
+              <option value="workshops">סדנאות וסיורים</option>
+              <option value="lessons">הוראה מותאמת אישית (שיעורים פרטיים)</option>
+              <option value="yemima">לימודי ימימה לנשים</option>
+              <option value="shefa">לחיות בשפע</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="f-message">כמה מילים <span class="opt">(לא חובה)</span></label>
+            <textarea id="f-message" name="message" rows="3"></textarea>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">אתר אינטרנט</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field-row consent">
+            <label>
+              <input id="f-consent" name="consent" type="checkbox" required>
+              <span>אני מאשר/ת שהפרטים יישלחו לאורית, כדי שתחזור אליי. <button type="button" class="text-btn" data-open-privacy>מדיניות הפרטיות</button></span>
+            </label>
+            <p class="error" id="err-consent" hidden>נדרש אישור כדי לשלוח את הפנייה.</p>
+          </div>
+
+          <button class="btn btn--wide" id="submit-btn" type="submit">שליחה</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="form-success" id="form-success" tabindex="-1" hidden>
+          <h3>הפנייה נשלחה</h3>
+          <p>קיבלתי את הפרטים, ואחזור אליכם בהקדם. אם זה דחוף, אפשר לכתוב לי גם בוואטסאפ.</p>
+          <button type="button" class="text-btn" id="form-again">שליחת פנייה נוספת</button>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-row">
-    <p class="foot-name"><b>אורית מוקה בליטנטל</b> אם נצא יחד, נגיע למקומות נפלאים.</p>
+<footer class="panel foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p class="foot-brand"><span class="brand-mark" aria-hidden="true"></span>אורית מוקה בליטנטל</p>
+        <p>אשת חינוך ויזמית סביבתית. מלווה בתי ספר, צוותים, קהילות וארגונים, מנחה סדנאות ומלמדת.</p>
+      </div>
+      <nav class="foot-col" aria-label="ניווט תחתון">
+        <p class="foot-h">בעמוד</p>
+        <a href="#offer">מה אני מציעה</a>
+        <a href="#programs">שש התוכניות</a>
+        <a href="#about">אודות</a>
+        <a href="#action">אורית בפעולה</a>
+        <a href="#voices">המלצות</a>
+        <a href="#podcast">פודקאסט</a>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-h">יצירת קשר</p>
+        <a href="tel:+972545255932"><span dir="ltr">054-5255932</span></a>
+        <a href="mailto:oritblit@gmail.com"><span dir="ltr">oritblit@gmail.com</span></a>
+        <a href="https://wa.me/972545255932?text=%D7%94%D7%99%D7%99%20%D7%90%D7%95%D7%A8%D7%99%D7%AA%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9C%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A4%D7%A2%D7%99%D7%9C%D7%95%D7%99%D7%95%D7%AA%20%D7%95%D7%94%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9A.%20%D7%AA%D7%95%D7%93%D7%94%21" target="_blank" rel="noopener">וואטסאפ</a>
+        <a href="#contact">טופס יצירת קשר</a>
+      </div>
+    </div>
+    <p class="wordmark" aria-hidden="true">אם נצא יחד</p>
     <p class="foot-meta">
-      <a href="tel:+972545255932"><span dir="ltr">054-5255932</span></a>
-      <a href="mailto:oritblit@gmail.com"><span dir="ltr">oritblit@gmail.com</span></a>
+      <span>© <span id="year">2026</span> אורית מוקה בליטנטל</span>
       <button type="button" class="text-btn" data-open-privacy>מדיניות פרטיות</button>
-      <span>© <span id="year">2026</span></span>
     </p>
   </div>
 </footer>
