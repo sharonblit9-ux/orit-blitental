@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wdth,wght@62.5..100,300..700&family=Assistant:wght@300..800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/orit-facilitating.webp" type="image/webp">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 
 <script type="application/ld+json">
 {
@@ -105,27 +105,34 @@
         <p>ארבעה תחומי עבודה ושש תוכניות. כל תוכנית מותאמת למי שמשתתף בה. מצאתם אחת שמדברת אליכם? כתבו לי, ונבדוק יחד אם היא מתאימה.</p>
       </header>
 
+      <!-- Each area has its own colour (set in style.css by id) and its own drawing.
+           To add a programme: copy a <section class="prog"> block inside the right area. -->
       <article class="area" id="schools">
         <header class="area-head" data-reveal>
+          <svg class="area-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 19c-6-5-14-6-22-4v34c8-2 16-1 22 4 6-5 14-6 22-4V15c-8-2-16-1-22 4z"/><path d="M32 19v34"/><circle class="knot" cx="32" cy="9" r="2.4"/></svg>
           <p class="area-for">למנהלים ולצוותים</p>
           <h3>בתי ספר וצוותי חינוך</h3>
           <p>ליווי שנתי והכשרות לצוות ולהנהלה: מיפוי, צוותי פיתוח ותוכנית פעולה. עובדים על מנהיגות וניהול, פדגוגיה, אקלים וקשר עם הקהילה.</p>
           <p class="area-note">חלק מהתהליכים אני מנחה יחד עם אורי, שותפי להנחיה. אפשר לממן דרך גפ״ן.</p>
-          <a class="link" href="#contact" data-interest="accompany">לשיחה על ליווי לבית הספר</a>
+          <a class="btn btn--onarea" href="#contact" data-interest="accompany">לשיחה על ליווי לבית הספר</a>
         </header>
         <div class="area-body" id="programs">
           <section class="prog" id="program-gefen" data-reveal>
             <p class="prog-tag">תוכנית גפ״ן <span dir="ltr">47654</span></p>
             <h4>אם נצא יחד נגיע למקומות נפלאים</h4>
             <p>סדנה תהליכית לכל קהילת בית הספר, בדגש על למידה מבוססת מקום. כל משתתף מזהה את החוזקות שלו ובונה מפת הגשמה אישית, ואז מחברים את החלום האישי לחזון של בית הספר.</p>
-            <p class="prog-for">תלמידים, צוות והורים. במימון גפ״ן.</p>
-            <a class="link" href="#contact" data-interest="gefen">לשיחה על התוכנית</a>
+            <ul class="prog-chips"><li>במימון גפ״ן</li><li>למידה מבוססת מקום</li></ul>
+            <div class="prog-foot">
+              <p class="prog-for">תלמידים, צוות והורים.</p>
+              <a class="btn btn--area" href="#contact" data-interest="gefen">לשיחה על התוכנית</a>
+            </div>
           </section>
         </div>
       </article>
 
       <article class="area" id="communities">
         <header class="area-head" data-reveal>
+          <svg class="area-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 22l34-8-16 34z"/><path d="M48 14l6 30-22 4"/><circle class="knot" cx="14" cy="22" r="3.4"/><circle class="knot" cx="48" cy="14" r="3.4"/><circle class="knot" cx="32" cy="48" r="3.4"/><circle class="knot" cx="54" cy="44" r="3.4"/></svg>
           <p class="area-for">למובילי קהילה</p>
           <h3>קהילות, ארגונים ורשויות</h3>
           <p>תהליך מתמשך או מפגש חד־פעמי, שנבנה יחד איתכם.</p>
@@ -135,25 +142,30 @@
             <p class="prog-tag">תוכנית ליווי</p>
             <h4>ליווי קהילתי וארגוני</h4>
             <p>תהליך שנבנה לפי הצרכים של הקהילה או הארגון. מדייקים את החזון, מחזקים את שיתוף הפעולה, ועובדים עם ההנהגה על הובלה גם בתקופות של משבר ושינוי.</p>
-            <p class="prog-for">קהילות, ארגונים, רשויות מקומיות ובתי ספר.</p>
-            <a class="link" href="#contact" data-interest="accompany">לשיחה על ליווי</a>
+            <div class="prog-foot">
+              <p class="prog-for">קהילות, ארגונים, רשויות מקומיות ובתי ספר.</p>
+              <a class="btn btn--area" href="#contact" data-interest="accompany">לשיחה על ליווי</a>
+            </div>
           </section>
           <section class="prog" id="program-kashio" data-reveal>
             <p class="prog-tag">הקמה והפעלה</p>
             <h4>מרחבי קש״יו <span class="latin" dir="ltr">WE Me</span></h4>
             <p>קהילה, שיתופיות, יזמות ולמידה. אני מלווה בהקמה ובהפעלה של מרחבים שבהם אנשים בכל גיל לומדים זה מזה, יוזמים ונפגשים: שיתופי ידע, קהילה לומדת, לוח יוזמות ומרכז מקומי לעבודה ולמפגש.</p>
-            <p class="prog-for">קהילות, בתי ספר ורשויות מקומיות.</p>
-            <a class="link" href="#contact" data-interest="kashio">לשיחה על מרחבי קש״יו</a>
+            <div class="prog-foot">
+              <p class="prog-for">קהילות, בתי ספר ורשויות מקומיות.</p>
+              <a class="btn btn--area" href="#contact" data-interest="kashio">לשיחה על מרחבי קש״יו</a>
+            </div>
           </section>
         </div>
       </article>
 
       <article class="area area--list" id="workshops">
         <header class="area-head" data-reveal>
+          <svg class="area-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M12 52c0-24 16-40 40-40 0 24-16 40-40 40z"/><path d="M12 52l28-28"/><path d="M25 39h-10M33 31V20"/><circle class="knot" cx="12" cy="52" r="2.4"/></svg>
           <p class="area-for">לצוות, לקהילה או לקבוצה</p>
           <h3>סדנאות, סיורים ולמידה בחוץ</h3>
           <p>כמפגש חד־פעמי, או כחלק מתהליך ליווי.</p>
-          <a class="link" href="#contact" data-interest="workshops">לשיחה על סדנה</a>
+          <a class="btn btn--onarea" href="#contact" data-interest="workshops">לשיחה על סדנה</a>
         </header>
         <div class="area-body" data-reveal>
           <ul class="kinds">
@@ -170,6 +182,7 @@
 
       <article class="area" id="personal">
         <header class="area-head" data-reveal>
+          <svg class="area-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M11 53l4-15 27-27 11 11-27 27-15 4z"/><path d="M36 17l11 11"/><path d="M34 54h19"/><circle class="knot" cx="11" cy="53" r="2.4"/></svg>
           <p class="area-for">לתלמידים, לנשים ולמבוגרים</p>
           <h3>למידה אישית ובקבוצות קטנות</h3>
           <p>שיעורים פרטיים ושתי קבוצות לימוד קטנות.</p>
@@ -178,23 +191,32 @@
           <section class="prog" id="program-lessons" data-reveal>
             <p class="prog-tag">שיעורים פרטיים</p>
             <h4>הוראה מותאמת אישית</h4>
-            <p>שיעורים פרטיים אצלכם בבית, לכל הגילאים. אני מלמדת כל תלמידה ותלמיד בדרך שמתאימה להם: תרגול הדרגתי, חיזוק מיומנויות למידה, והכנה לבחינות, לעבודות ולבגרויות.</p>
-            <p class="prog-for">תלמידות ותלמידים בכל הגילאים.</p>
-            <a class="link" href="#contact" data-interest="lessons">לתיאום שיעור</a>
+            <p>שיעורים פרטיים לכל הגילאים, באזור הרצליה והסביבה או בזום. אני מלמדת כל תלמידה ותלמיד בדרך שמתאימה להם: תרגול הדרגתי, חיזוק מיומנויות למידה, והכנה לבחינות, לעבודות ולבגרויות.</p>
+            <ul class="prog-chips"><li>הרצליה והסביבה</li><li>אפשר גם בזום</li></ul>
+            <div class="prog-foot">
+              <p class="prog-for">תלמידות ותלמידים בכל הגילאים.</p>
+              <a class="btn btn--area" href="#contact" data-interest="lessons">לתיאום שיעור</a>
+            </div>
           </section>
           <section class="prog" id="program-yemima" data-reveal>
             <p class="prog-tag">קבוצת נשים</p>
             <h4>לימודי ימימה לנשים</h4>
             <p>לימודי הכרה תודעתית, בחברותא נשית קטנה. נפגשות פעם בשבוע, פנים אל פנים, באזור השרון, וממשיכות כל עוד הקבוצה רוצה.</p>
-            <p class="prog-for">נשים, בקבוצה קטנה.</p>
-            <a class="link" href="#contact" data-interest="yemima">לשיחה על הצטרפות</a>
+            <ul class="prog-chips"><li>פעם בשבוע</li><li>אזור השרון</li></ul>
+            <div class="prog-foot">
+              <p class="prog-for">נשים, בקבוצה קטנה.</p>
+              <a class="btn btn--area" href="#contact" data-interest="yemima">לשיחה על הצטרפות</a>
+            </div>
           </section>
           <section class="prog" id="program-shefa" data-reveal>
             <p class="prog-tag">סדנה למבוגרים</p>
             <h4>לחיות בשפע</h4>
             <p>סדנה בקבוצה קטנה, בהשראת הספר "חשוב והתעשר" של נפוליאון היל. לומדים בחברותא את 13 הצעדים שבספר ומתרגלים מיינדפולנס ותנועה, ב־6 עד 10 מפגשים.</p>
-            <p class="prog-for">הסדנה אינה ייעוץ פיננסי, ואין בה הבטחה לתוצאות כלכליות.</p>
-            <a class="link" href="#contact" data-interest="shefa">לשיחה על הסדנה</a>
+            <ul class="prog-chips"><li>6 עד 10 מפגשים</li><li>קבוצה קטנה</li></ul>
+            <div class="prog-foot">
+              <p class="prog-for">הסדנה אינה ייעוץ פיננסי, ואין בה הבטחה לתוצאות כלכליות.</p>
+              <a class="btn btn--area" href="#contact" data-interest="shefa">לשיחה על הסדנה</a>
+            </div>
           </section>
         </div>
       </article>
@@ -453,6 +475,6 @@
   <symbol id="wa-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
 </svg>
 
-<script src="assets/js/main.js?v=8" defer></script>
+<script src="assets/js/main.js?v=9" defer></script>
 </body>
 </html>
