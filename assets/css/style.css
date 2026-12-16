@@ -8,7 +8,6 @@
   --paper: #fbf8f3;
   --white: #ffffff;
   --clay: #f8e6d9;
-  --mist: #dfeaea;
   --ink: #16292e;
   --deep: #103c44;
   --stage: #0b1f24;
@@ -18,6 +17,7 @@
   --thread: #14555f;
   --accent: #e4694a;
   --gold: #f2bd5c;
+  --cream: #fdf1da;
   --star: #f7b500;
   --thread-soft: #ffc2ab;
   --wa: #25d366;
@@ -235,11 +235,11 @@ h1 { max-width: 11.5em; font: 800 clamp(2.6rem, 5.9vw, 5.5rem)/1.04 var(--sans);
 .shot--table img { aspect-ratio: 4 / 5; object-position: 40% 50%; }
 
 /* ---------- Testimonials: real words, clearly quoted ---------- */
-.voices { padding-block: var(--sec); background: var(--mist); }
+.voices { padding-block: var(--sec); background: var(--white); }
 .voices-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 18px clamp(28px, 7vw, 104px); align-items: end; margin-bottom: clamp(32px, 4.4vw, 60px); }
 .voices-head p { max-width: 27em; padding-bottom: .5em; font-weight: 600; }
 .voice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 20px); }
-.voice { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 2.8vw, 40px); background: var(--white); box-shadow: 0 24px 50px -34px rgba(16, 60, 68, .55); }
+.voice { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 2.8vw, 40px); background: var(--cream); border-radius: 18px; }
 .voice-mark { display: block; height: .56em; margin-bottom: 14px; font: 700 5.2rem/1 var(--display); color: var(--star); }
 .voice blockquote { font: 400 1.3125rem/1.42 var(--display); font-stretch: 86%; }
 .voice blockquote p::before { content: "\201D"; }
