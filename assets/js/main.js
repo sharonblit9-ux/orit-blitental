@@ -84,6 +84,59 @@
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  /* ---------- Photo gallery: moves on by itself, pauses when touched, hovered, focused or out of sight ---------- */
+  var gallery = doc.getElementById('gallery');
+  if (gallery) (function () {
+    var strip = gallery.querySelector('.slides');
+    var slides = Array.prototype.slice.call(strip.children);
+    var count = gallery.querySelector('.g-count');
+    var play = gallery.querySelector('[data-g="play"]');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var playing = !calm, held = false, visible = false, at = 0;
+
+    // Right to left: the start of the strip is its right edge, so progress is measured from there.
+    function offset(el) {
+      var pad = parseFloat(getComputedStyle(strip).paddingRight) || 0;
+      return strip.getBoundingClientRect().right - pad - el.getBoundingClientRect().right;
+    }
+    function atEnd() { return Math.abs(strip.scrollLeft) + strip.clientWidth >= strip.scrollWidth - 4; }
+    function read() {
+      var best = Infinity;
+      slides.forEach(function (el, i) {
+        var d = Math.abs(offset(el));
+        if (d < best) { best = d; at = i; }
+      });
+      if (atEnd()) at = slides.length - 1;
+      count.textContent = (at + 1) + ' / ' + slides.length;
+    }
+    function go(step) {
+      read();
+      var next = at + step;
+      if (next < 0) next = slides.length - 1;
+      if (next >= slides.length || (step > 0 && atEnd())) next = 0;
+      // Going back from the very end: skip the photographs that are already fully in view.
+      if (step < 0 && atEnd() && at === slides.length - 1) {
+        while (next > 0 && offset(slides[next]) > -4) next -= 1;
+      }
+      strip.scrollBy({ left: -offset(slides[next]), behavior: calm ? 'auto' : 'smooth' });
+    }
+    function label() { play.textContent = playing ? 'עצירה' : 'הפעלה'; }
+
+    gallery.querySelector('[data-g="prev"]').addEventListener('click', function () { go(-1); });
+    gallery.querySelector('[data-g="next"]').addEventListener('click', function () { go(1); });
+    play.addEventListener('click', function () { playing = !playing; label(); });
+    ['pointerenter', 'touchstart', 'focusin'].forEach(function (n) { strip.addEventListener(n, function () { held = true; }, { passive: true }); });
+    ['pointerleave', 'focusout'].forEach(function (n) { strip.addEventListener(n, function () { held = false; }); });
+    strip.addEventListener('touchend', function () { setTimeout(function () { held = false; }, 4000); }, { passive: true });
+    strip.addEventListener('scroll', read, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.4 }).observe(strip);
+    }
+    setInterval(function () { if (playing && visible && !held && !doc.hidden) go(1); }, 4500);
+    label();
+    read();
+  })();
+
   /* ---------- Programme buttons pre-select the subject in the form ---------- */
   var interest = doc.getElementById('f-interest');
   doc.querySelectorAll('[data-interest]').forEach(function (link) {
