@@ -302,7 +302,7 @@
     var data = {
       name: fields.name.value.trim(),
       phone: fields.phone.value.trim(),
-      interest: interest.options[interest.selectedIndex].text,
+      interest: interest.value ? interest.options[interest.selectedIndex].text : 'לא נבחר נושא',
       message: fields.message.value.trim()
     };
 
