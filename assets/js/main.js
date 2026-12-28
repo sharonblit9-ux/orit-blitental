@@ -11,7 +11,7 @@
      Until a key is set here, the form hands the visitor over to WhatsApp
      with the details they typed, so no inquiry is lost.
      ------------------------------------------------------------------ */
-  var WEB3FORMS_KEY = '';
+  var WEB3FORMS_KEY = '6f3c4bcf-ef5c-464a-bba1-a174cb2de33f';
   var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
   var SEND_TIMEOUT_MS = 20000;
   var WHATSAPP_NUMBER = '972545255932';
