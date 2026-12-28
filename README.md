@@ -41,7 +41,7 @@
 
 חיבור חד־פעמי:
 
-1. אורית נכנסת ל־app.web3forms.com עם חשבון Google של `oritblit@gmail.com` ויוצרת טופס.
+1. אורית נכנסת ל־app.web3forms.com עם חשבון Google של `oritblitweme@gmail.com` ויוצרת טופס.
 2. את מפתח הגישה (Access Key) מדביקים ב־`WEB3FORMS_KEY` בראש `assets/js/main.js`.
 3. שולחים פנייה אמיתית אחת מהאתר ומוודאים שהמייל הגיע (לבדוק גם ב"קידומי מכירות" ובספאם).
 
